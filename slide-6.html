@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Scope of Work - Public Features</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .split-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            gap: 40px;
+        }
+
+        .scope-card {
+            flex: 1;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+
+        .card-header {
+            padding: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-a {
+            background-color: #1e3a8a;
+            /* Dark Blue */
+        }
+
+        .header-b {
+            background-color: #047857;
+            /* Emerald Green */
+        }
+
+        .header-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 10px 10px;
+        }
+
+        .card-icon {
+            font-size: 32px;
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-body {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: #3B82F6;
+            margin-right: 15px;
+            margin-top: 4px;
+            font-size: 18px;
+        }
+
+        .header-b .check-icon {
+            color: #059669;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.03;
+            font-size: 350px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Scope of Work – Public Features</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-globe watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area relative z-10">
+            <div class="split-container">
+                <!-- Section A: Public Tracking -->
+                <div class="scope-card">
+                    <div class="card-header header-a">
+                        <div class="header-pattern"></div>
+                        <div class="card-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <div>
+                            <span class="tag-pill">Unauthenticated</span>
+                            <h2 class="text-2xl font-bold font-heading">Public Tracking</h2>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle check-icon text-blue-600"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-1">AWB Search Module</p>
+                                    <p class="text-gray-600 text-sm">Fitur input nomor resi di halaman depan untuk
+                                        pengecekan cepat tanpa login.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle check-icon text-blue-600"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-1">Limited View Visibility</p>
+                                    <p class="text-gray-600 text-sm">Hanya menampilkan status terkini (e.g., In-Transit)
+                                        dan lokasi/kota saat ini.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-shield-alt check-icon text-blue-600"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-1">Privacy Guard</p>
+                                    <p class="text-gray-600 text-sm">Data sensitif seperti nama pengirim/penerima dan
+                                        alamat lengkap otomatis disembunyikan dari publik.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Section B: Corporate Content -->
+                <div class="scope-card">
+                    <div class="card-header header-b">
+                        <div class="header-pattern"></div>
+                        <div class="card-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <span class="tag-pill">Static Content</span>
+                            <h2 class="text-2xl font-bold font-heading">Corporate Content</h2>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle check-icon text-green-600"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-1">Home Page</p>
+                                    <p class="text-gray-600 text-sm">Banner interaktif dan kolom pencarian tracking yang
+                                        prominen.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle check-icon text-green-600"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-1">Company Information</p>
+                                    <p class="text-gray-600 text-sm">Halaman "About Us" dan "Our Services" untuk profil
+                                        perusahaan dan layanan logistik.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-map-marked-alt check-icon text-green-600"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800 mb-1">Contact Us Integration</p>
+                                    <p class="text-gray-600 text-sm">Informasi kontak lengkap dengan integrasi Google
+                                        Maps untuk lokasi kantor.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Logo/Info -->
+        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+            <p>Scope of Work • Public Features • Januari 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>

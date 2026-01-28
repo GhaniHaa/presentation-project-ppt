@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Commercial Proposal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px 60px;
+            display: flex;
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Left Column: Team */
+        .team-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .team-card:hover {
+            transform: translateX(5px);
+            border-color: #3B82F6;
+        }
+
+        .role-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 16px;
+        }
+
+        .icon-ui {
+            background-color: #EFF6FF;
+            color: #3B82F6;
+        }
+
+        .icon-fe {
+            background-color: #F0FDF4;
+            color: #16A34A;
+        }
+
+        .icon-be {
+            background-color: #FEF3C7;
+            color: #D97706;
+        }
+
+        .icon-ops {
+            background-color: #F3E8FF;
+            color: #9333EA;
+        }
+
+        .role-info h3 {
+            margin: 0;
+            color: #1F2937;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .role-info p {
+            margin: 4px 0 0;
+            color: #6B7280;
+            font-size: 13px;
+        }
+
+        /* Right Column: Cost */
+        .cost-column {
+            flex: 1;
+            background-color: #F8FAFC;
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #E2E8F0;
+        }
+
+        .total-investment-card {
+            background-color: #0B1E3B;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 15px -3px rgba(11, 30, 59, 0.3);
+        }
+
+        .total-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .total-value {
+            font-size: 32px;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: #FCD34D;
+        }
+
+        .chart-container {
+            flex: 1;
+            position: relative;
+            min-height: 250px;
+        }
+
+        .cost-breakdown-list {
+            margin-top: 10px;
+        }
+
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 14px;
+        }
+
+        .cost-item:last-child {
+            border-bottom: none;
+        }
+
+        .cost-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.03;
+            font-size: 350px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .section-header {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #0B1E3B;
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E5E7EB;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Commercial Proposal</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-file-invoice-dollar watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area">
+            <!-- Left Column: Team Composition -->
+            <div class="team-column">
+                <h2 class="section-header">Team Composition</h2>
+                <!-- UI/UX -->
+                <div class="team-card">
+                    <div class="role-icon icon-ui">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="role-info">
+                        <h3>UI/UX Developer</h3>
+                        <p>Design RTL/LTR layouts, wireframing, prototyping</p>
+                    </div>
+                </div>
+                <!-- Frontend -->
+                <div class="team-card">
+                    <div class="role-icon icon-fe">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="role-info">
+                        <h3>Frontend Developer</h3>
+                        <p>Angular implementation, multilingual logic, API integration</p>
+                    </div>
+                </div>
+                <!-- Backend -->
+                <div class="team-card">
+                    <div class="role-icon icon-be">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="role-info">
+                        <h3>Backend Developer</h3>
+                        <p>VB.NET API, SQL Server optimization, Business logic</p>
+                    </div>
+                </div>
+                <!-- DevOps -->
+                <div class="team-card">
+                    <div class="role-icon icon-ops">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="role-info">
+                        <h3>DevOps Developer</h3>
+                        <p>Deployment, CI/CD setup, Security hardening</p>
+                    </div>
+                </div>
+                <div class="mt-4 p-4 bg-blue-50 border border-blue-100 rounded-lg">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+                        <p class="text-sm text-blue-800 leading-relaxed">
+                            <strong>Dedicated Team:</strong> Tim akan bekerja secara paralel (Frontend &amp; Backend)
+                            untuk memenuhi timeline 8 minggu yang diusulkan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Cost Breakdown -->
+            <div class="cost-column">
+                <div class="total-investment-card">
+                    <div class="total-label">Total Investment</div>
+                    <div class="total-value">Rp 88,400,000</div>
+                </div>
+                <h3 class="text-gray-700 font-bold mb-2">Cost Allocation</h3>
+                <div class="chart-container" id="costChart"></div>
+                <div class="cost-breakdown-list">
+                    <div class="cost-item">
+                        <div><span class="cost-dot" style="background-color: #3B82F6;"></span>UI/UX Design</div>
+                        <div class="font-bold text-gray-700">Rp 11,900,000</div>
+                    </div>
+                    <div class="cost-item">
+                        <div><span class="cost-dot" style="background-color: #10B981;"></span>Frontend Dev</div>
+                        <div class="font-bold text-gray-700">Rp 30,600,000</div>
+                    </div>
+                    <div class="cost-item">
+                        <div><span class="cost-dot" style="background-color: #F59E0B;"></span>Backend Dev</div>
+                        <div class="font-bold text-gray-700">Rp 30,600,000</div>
+                    </div>
+                    <div class="cost-item">
+                        <div><span class="cost-dot" style="background-color: #8B5CF6;"></span>DevOps</div>
+                        <div class="font-bold text-gray-700">Rp 15,300,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Info -->
+        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+            <p>Investment Summary • Fixed Cost Proposal • Januari 2026</p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var chartDom = document.getElementById('costChart');
+            var myChart = echarts.init(chartDom);
+            var option;
+
+            option = {
+                tooltip: {
+                    trigger: 'item',
+                    formatter: '{b}: {d}%'
+                },
+                series: [
+                    {
+                        name: 'Cost Breakdown',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        avoidLabelOverlap: false,
+                        itemStyle: {
+                            borderRadius: 10,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        },
+                        label: {
+                            show: false,
+                            position: 'center'
+                        },
+                        emphasis: {
+                            label: {
+                                show: true,
+                                fontSize: 14,
+                                fontWeight: 'bold'
+                            }
+                        },
+                        labelLine: {
+                            show: false
+                        },
+                        data: [
+                            { value: 11900000, name: 'UI/UX', itemStyle: { color: '#3B82F6' } },
+                            { value: 30600000, name: 'Frontend', itemStyle: { color: '#10B981' } },
+                            { value: 30600000, name: 'Backend', itemStyle: { color: '#F59E0B' } },
+                            { value: 15300000, name: 'DevOps', itemStyle: { color: '#8B5CF6' } }
+                        ]
+                    }
+                ]
+            };
+
+            myChart.setOption(option);
+        });
+    </script>
+</body>
+
+</html>

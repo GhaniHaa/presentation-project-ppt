@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemahaman RFP - Dynamix Code Presentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide-frame {
+            width: 1280px;
+            height: 720px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transform-origin: center center;
+        }
+
+        iframe {
+            width: 1280px;
+            height: 720px;
+            border: none;
+            display: block;
+            transform-origin: top left;
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-btn {
+            width: 45px;
+            height: 45px;
+            border: none;
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .nav-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .nav-btn:disabled {
+            background: #4B5563;
+            cursor: not-allowed;
+            opacity: 0.5;
+            box-shadow: none;
+        }
+
+        .slide-counter {
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            min-width: 100px;
+            text-align: center;
+            user-select: none;
+        }
+
+        .slide-counter .current {
+            color: #3B82F6;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Keyboard Hint */
+        .keyboard-hint {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+
+        .keyboard-hint:hover {
+            opacity: 1;
+        }
+
+        .keyboard-hint i {
+            color: #3B82F6;
+            margin: 0 5px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1001;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3B82F6, #2563EB);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #3B82F6;
+            font-size: 24px;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        /* Slide Transition */
+        .slide-frame.transitioning {
+            opacity: 0.5;
+        }
+
+        /* Fullscreen Button */
+        .fullscreen-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            z-index: 1002;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(59, 130, 246, 0.8);
+            transform: scale(1.1);
+        }
+
+        .fullscreen-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Fullscreen Mode Styles */
+        :fullscreen .slide-frame,
+        :-webkit-full-screen .slide-frame,
+        :-moz-full-screen .slide-frame,
+        :-ms-fullscreen .slide-frame {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            max-height: 100vh !important;
+        }
+
+        :fullscreen .presentation-container,
+        :-webkit-full-screen .presentation-container,
+        :-moz-full-screen .presentation-container,
+        :-ms-fullscreen .presentation-container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Hide all UI elements in fullscreen mode (F11 behavior) */
+        /* Split into separate rules to prevent browser rejection of unsupported selectors */
+        body.fullscreen-active .nav-controls {
+            display: none !important;
+        }
+
+        body.fullscreen-active .fullscreen-btn {
+            display: none !important;
+        }
+
+        body.fullscreen-active .keyboard-hint {
+            display: none !important;
+        }
+
+        body.fullscreen-active .progress-bar {
+            display: none !important;
+        }
+
+        /* Vendor-specific fullscreen selectors (fallback) */
+        :fullscreen .nav-controls,
+        :fullscreen .fullscreen-btn,
+        :fullscreen .keyboard-hint,
+        :fullscreen .progress-bar {
+            display: none !important;
+        }
+
+        :-webkit-full-screen .nav-controls,
+        :-webkit-full-screen .fullscreen-btn,
+        :-webkit-full-screen .keyboard-hint,
+        :-webkit-full-screen .progress-bar {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .slide-frame {
+                width: 90vw;
+                height: calc(90vw * 9 / 16);
+                max-height: 90vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide-frame {
+                width: 100vw;
+                height: calc(100vw * 9 / 16);
+                max-height: 100vh;
+            }
+
+            .nav-controls {
+                bottom: 10px;
+                padding: 8px 15px;
+                gap: 15px;
+            }
+
+            .nav-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .slide-counter {
+                font-size: 14px;
+                min-width: 80px;
+            }
+
+            .slide-counter .current {
+                font-size: 18px;
+            }
+
+            .keyboard-hint {
+                display: none;
+            }
+
+            .fullscreen-btn {
+                width: 35px;
+                height: 35px;
+                top: 10px;
+                left: 10px;
+                font-size: 14px;
+            }
+
+            .progress-bar {
+                height: 3px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-controls {
+                bottom: 5px;
+                padding: 6px 12px;
+                gap: 10px;
+            }
+
+            .nav-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+
+            .slide-counter {
+                font-size: 12px;
+                min-width: 70px;
+            }
+
+            .slide-counter .current {
+                font-size: 16px;
+            }
+        }
+
+        /* Landscape orientation on mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .slide-frame {
+                width: 100vw;
+                height: 100vh;
+            }
+
+            .nav-controls {
+                bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Fullscreen Button -->
+    <button class="fullscreen-btn" id="fullscreenBtn" title="Toggle Fullscreen">
+        <i class="fas fa-expand"></i>
+    </button>
+
+    <!-- Keyboard Hint -->
+    <div class="keyboard-hint">
+        <i class="fas fa-arrow-left"></i> Previous
+        <span style="margin: 0 10px;">|</span>
+        <i class="fas fa-arrow-right"></i> Next
+    </div>
+
+    <!-- Presentation Container -->
+    <div class="presentation-container">
+        <div class="slide-frame" id="slideFrame">
+            <iframe id="slideIframe" src="slide-1.html"></iframe>
+            <div class="loading" id="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" title="Previous Slide (←)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="slide-counter">
+            <span class="current" id="currentSlide">1</span>
+            <span> / </span>
+            <span id="totalSlides">21</span>
+        </div>
+
+        <button class="nav-btn" id="nextBtn" title="Next Slide (→)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        // Presentation Controller
+        class PresentationController {
+            constructor() {
+                this.currentSlide = 1;
+                this.totalSlides = 21;
+                this.isTransitioning = false;
+
+                // Base slide dimensions
+                this.baseWidth = 1280;
+                this.baseHeight = 720;
+
+                // DOM Elements
+                this.iframe = document.getElementById('slideIframe');
+                this.slideFrame = document.getElementById('slideFrame');
+                this.currentSlideEl = document.getElementById('currentSlide');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.progressFill = document.getElementById('progressFill');
+                this.loading = document.getElementById('loading');
+                this.fullscreenBtn = document.getElementById('fullscreenBtn');
+
+                this.init();
+            }
+
+            init() {
+                // Event Listeners
+                this.prevBtn.addEventListener('click', () => this.previousSlide());
+                this.nextBtn.addEventListener('click', () => this.nextSlide());
+
+                // Keyboard Navigation
+                document.addEventListener('keydown', (e) => this.handleKeyPress(e));
+
+                // Fullscreen Toggle
+                this.fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
+
+                // Iframe Load Event
+                this.iframe.addEventListener('load', () => this.onSlideLoad());
+
+                // Initial Update
+                this.updateUI();
+
+                // Prevent iframe from capturing arrow keys
+                this.iframe.addEventListener('load', () => {
+                    try {
+                        const iframeDoc = this.iframe.contentDocument || this.iframe.contentWindow.document;
+                        iframeDoc.addEventListener('keydown', (e) => {
+                            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                                e.preventDefault();
+                                this.handleKeyPress(e);
+                            }
+                        });
+                    } catch (error) {
+                        // Cross-origin restriction, ignore
+                        console.log('Cannot access iframe content');
+                    }
+                });
+
+                // Fullscreen change events (with vendor prefixes)
+                document.addEventListener('fullscreenchange', () => this.onFullscreenChange());
+                document.addEventListener('webkitfullscreenchange', () => this.onFullscreenChange());
+                document.addEventListener('mozfullscreenchange', () => this.onFullscreenChange());
+                document.addEventListener('MSFullscreenChange', () => this.onFullscreenChange());
+
+                // Window resize handler for responsive scaling
+                window.addEventListener('resize', () => this.scaleSlide());
+
+                // Initial scale
+                this.scaleSlide();
+            }
+
+            scaleSlide() {
+                const container = this.slideFrame.parentElement;
+                const containerWidth = container.offsetWidth;
+                const containerHeight = container.offsetHeight;
+
+                // Calculate scale to fit container while maintaining aspect ratio
+                const scaleX = containerWidth / this.baseWidth;
+                const scaleY = containerHeight / this.baseHeight;
+                const scale = Math.min(scaleX, scaleY);
+
+                // Set frame dimensions to scaled size
+                const scaledWidth = this.baseWidth * scale;
+                const scaledHeight = this.baseHeight * scale;
+
+                this.slideFrame.style.width = `${scaledWidth}px`;
+                this.slideFrame.style.height = `${scaledHeight}px`;
+
+                // Scale iframe content
+                this.iframe.style.transform = `scale(${scale})`;
+
+                // Reset margins (centering is handled by flex container)
+                this.slideFrame.style.margin = '0';
+            }
+
+            onFullscreenChange() {
+                const isFullscreen = document.fullscreenElement ||
+                    document.webkitFullscreenElement ||
+                    document.mozFullScreenElement ||
+                    document.msFullscreenElement;
+
+                if (isFullscreen) {
+                    this.fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+                    // Add class to hide UI elements (F11-like behavior)
+                    document.body.classList.add('fullscreen-active');
+                } else {
+                    this.fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+                    // Remove class to show UI elements again
+                    document.body.classList.remove('fullscreen-active');
+                }
+
+                // Rescale slide when fullscreen changes
+                setTimeout(() => this.scaleSlide(), 100);
+            }
+
+            handleKeyPress(e) {
+                if (this.isTransitioning) return;
+
+                switch (e.key) {
+                    case 'ArrowLeft':
+                    case 'ArrowUp':
+                    case 'PageUp':
+                        e.preventDefault();
+                        this.previousSlide();
+                        break;
+                    case 'ArrowRight':
+                    case 'ArrowDown':
+                    case 'PageDown':
+                    case ' ': // Spacebar
+                        e.preventDefault();
+                        this.nextSlide();
+                        break;
+                    case 'Home':
+                        e.preventDefault();
+                        this.goToSlide(1);
+                        break;
+                    case 'End':
+                        e.preventDefault();
+                        this.goToSlide(this.totalSlides);
+                        break;
+                    case 'f':
+                    case 'F':
+                        this.toggleFullscreen();
+                        break;
+                }
+            }
+
+            previousSlide() {
+                if (this.currentSlide > 1) {
+                    this.goToSlide(this.currentSlide - 1);
+                }
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.totalSlides) {
+                    this.goToSlide(this.currentSlide + 1);
+                }
+            }
+
+            goToSlide(slideNumber) {
+                if (slideNumber < 1 || slideNumber > this.totalSlides || this.isTransitioning) {
+                    return;
+                }
+
+                this.isTransitioning = true;
+                this.currentSlide = slideNumber;
+
+                // Show loading
+                // this.loading.classList.add('active');
+                // this.slideFrame.classList.add('transitioning');
+
+                // Load new slide
+                this.iframe.src = `slide-${slideNumber}.html`;
+            }
+
+            onSlideLoad() {
+                // Hide loading
+                setTimeout(() => {
+                    // this.loading.classList.remove('active');
+                    this.slideFrame.classList.remove('transitioning');
+                    this.isTransitioning = false;
+                    this.updateUI();
+                }, 100);
+            }
+
+            updateUI() {
+                // Update slide counter
+                this.currentSlideEl.textContent = this.currentSlide;
+
+                // Update buttons
+                this.prevBtn.disabled = this.currentSlide === 1;
+                this.nextBtn.disabled = this.currentSlide === this.totalSlides;
+
+                // Update progress bar
+                const progress = (this.currentSlide / this.totalSlides) * 100;
+                this.progressFill.style.width = `${progress}%`;
+            }
+
+            toggleFullscreen() {
+                const elem = document.documentElement;
+
+                // Check if already in fullscreen
+                const isFullscreen = document.fullscreenElement ||
+                    document.webkitFullscreenElement ||
+                    document.mozFullScreenElement ||
+                    document.msFullscreenElement;
+
+                if (!isFullscreen) {
+                    // Enter fullscreen with vendor prefixes
+                    if (elem.requestFullscreen) {
+                        elem.requestFullscreen().catch(err => {
+                            console.log('Fullscreen error:', err);
+                            alert('Fullscreen mode is not supported or blocked by your browser.');
+                        });
+                    } else if (elem.webkitRequestFullscreen) { // Safari
+                        elem.webkitRequestFullscreen();
+                    } else if (elem.mozRequestFullScreen) { // Firefox
+                        elem.mozRequestFullScreen();
+                    } else if (elem.msRequestFullscreen) { // IE/Edge
+                        elem.msRequestFullscreen();
+                    } else {
+                        alert('Fullscreen is not supported on this device/browser.');
+                        return;
+                    }
+                    this.fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+                } else {
+                    // Exit fullscreen with vendor prefixes
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.mozCancelFullScreen) {
+                        document.mozCancelFullScreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                    this.fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+                }
+            }
+        }
+
+        // Initialize Presentation
+        const presentation = new PresentationController();
+
+        // Prevent default arrow key scrolling
+        window.addEventListener('keydown', (e) => {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
+                e.preventDefault();
+            }
+        }, false);
+    </script>
+</body>
+
+</html>

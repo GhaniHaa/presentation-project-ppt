@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Next Steps</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px 80px;
+            display: flex;
+            position: relative;
+            z-index: 10;
+            justify-content: center;
+        }
+
+        /* Timeline Styles */
+        .timeline-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            padding-left: 20px;
+        }
+
+        /* Vertical Line */
+        .timeline-line {
+            position: absolute;
+            left: 200px;
+            top: 20px;
+            bottom: 40px;
+            width: 4px;
+            background-color: #E5E7EB;
+            z-index: 0;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            left: 200px;
+            top: 20px;
+            height: 15%;
+            /* Visual indicator of start */
+            width: 4px;
+            background-color: #3B82F6;
+            z-index: 1;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Date Column */
+        .step-date {
+            width: 160px;
+            text-align: right;
+            padding-right: 30px;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .date-main {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1F2937;
+        }
+
+        .date-sub {
+            font-size: 12px;
+            color: #6B7280;
+            margin-top: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Marker */
+        .step-marker {
+            width: 20px;
+            /* Relative to line position */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 30px;
+        }
+
+        .marker-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid #D1D5DB;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 4px white;
+            /* Spacing from line */
+        }
+
+        .step-item.active .marker-dot {
+            border-color: #3B82F6;
+            background-color: #3B82F6;
+            transform: scale(1.2);
+            box-shadow: 0 0 0 4px #EFF6FF;
+        }
+
+        .step-item.pending .marker-dot {
+            border-color: #9CA3AF;
+        }
+
+        /* Content Card */
+        .step-card {
+            flex: 1;
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .step-item.active .step-card {
+            border-color: #3B82F6;
+            background-color: #F0F9FF;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.15);
+            transform: translateX(10px);
+        }
+
+        .step-item:not(.active):hover .step-card {
+            transform: translateX(5px);
+            border-color: #CBD5E1;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-item.active .step-icon {
+            background-color: #3B82F6;
+            color: white;
+        }
+
+        .step-item:not(.active) .step-icon {
+            background-color: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .step-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #111827;
+            margin: 0 0 4px 0;
+        }
+
+        .step-content p {
+            font-size: 14px;
+            color: #6B7280;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .tag-optional {
+            background-color: #FEF3C7;
+            color: #D97706;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.03;
+            font-size: 350px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Next Steps</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-forward watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area">
+            <div class="timeline-wrapper">
+                <!-- Lines -->
+                <div class="timeline-line"></div>
+                <div class="timeline-progress"></div>
+                <!-- Step 1: Presentation (Active) -->
+                <div class="step-item active">
+                    <div class="step-date">
+                        <span class="date-main">27 Jan 2026</span>
+                        <span class="date-sub text-blue-600">Immediate</span>
+                    </div>
+                    <div class="step-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-chalkboard-user"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Vendor Presentation</h3>
+                            <p>Presentasi proposal, demo kapabilitas teknis, dan diskusi awal mengenai pendekatan
+                                pengembangan.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 2: Q&A -->
+                <div class="step-item">
+                    <div class="step-date">
+                        <span class="date-main">Post-Event</span>
+                        <span class="date-sub">Follow Up</span>
+                    </div>
+                    <div class="step-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Q&amp;A Session &amp; Clarification</h3>
+                            <p>Sesi tanya jawab mendalam untuk memastikan keselarasan pemahaman terhadap requirements
+                                RFP.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 3: Technical Deep Dive -->
+                <div class="step-item">
+                    <div class="step-date">
+                        <span class="date-main">Optional</span>
+                        <span class="date-sub">Upon Request</span>
+                    </div>
+                    <div class="step-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Technical Deep-dive <span class="tag-optional">Optional</span></h3>
+                            <p>Diskusi teknis spesifik mengenai arsitektur .NET, keamanan database, atau strategi
+                                integrasi RTL.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 4: Selection -->
+                <div class="step-item">
+                    <div class="step-date">
+                        <span class="date-main text-gray-400">TBA</span>
+                        <span class="date-sub">Decision</span>
+                    </div>
+                    <div class="step-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="step-card bg-gray-50 border-dashed">
+                        <div class="step-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Vendor Selection</h3>
+                            <p>Pengumuman pemenang tender dan finalisasi kontrak kerjasama (Agreement Signing).</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 5: Kick-off -->
+                <div class="step-item">
+                    <div class="step-date">
+                        <span class="date-main text-gray-400">TBA</span>
+                        <span class="date-sub">Start</span>
+                    </div>
+                    <div class="step-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="step-card bg-gray-50 border-dashed">
+                        <div class="step-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="step-content">
+                            <h3>Project Kick-off</h3>
+                            <p>Pertemuan inisiasi proyek, pengenalan tim, dan penetapan jadwal detail (Day 1 of 8
+                                Weeks).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Info -->
+        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+            <p>Moving Forward • Roadmap to Execution • Januari 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Spesifikasi Teknis (Mandatory)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 30px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .spec-row {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .spec-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .spec-row:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .spec-row.angular {
+            border-left-color: #dd0031;
+        }
+
+        .spec-row.dotnet {
+            border-left-color: #512bd4;
+        }
+
+        .spec-row.sql {
+            border-left-color: #e48e00;
+        }
+
+        .spec-row.api {
+            border-left-color: #009688;
+        }
+
+        .spec-row.i18n {
+            border-left-color: #3b82f6;
+        }
+
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .angular .icon-container {
+            background-color: rgba(221, 0, 49, 0.1);
+            color: #dd0031;
+        }
+
+        .dotnet .icon-container {
+            background-color: rgba(81, 43, 212, 0.1);
+            color: #512bd4;
+        }
+
+        .sql .icon-container {
+            background-color: rgba(228, 142, 0, 0.1);
+            color: #e48e00;
+        }
+
+        .api .icon-container {
+            background-color: rgba(0, 150, 136, 0.1);
+            color: #009688;
+        }
+
+        .i18n .icon-container {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.03;
+            font-size: 350px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .mandatory-badge {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            background-color: #ef4444;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 20;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Spesifikasi Teknis (Mandatory)</h1>
+            <div class="header-accent"></div>
+            <div class="mandatory-badge">
+                <i class="fas fa-exclamation-circle mr-2"></i>Wajib
+            </div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-cogs watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area relative z-10">
+            <!-- Row 1: Frontend -->
+            <div class="spec-row angular">
+                <div class="icon-container">
+                    <i class="fab fa-angular"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-gray-800 font-heading mb-1">Frontend Development</h3>
+                    <p class="text-gray-600 text-base">Angular (Versi Terbaru) untuk antarmuka yang responsif dan
+                        modular.</p>
+                </div>
+            </div>
+            <!-- Row 2: Backend -->
+            <div class="spec-row dotnet">
+                <div class="icon-container">
+                    <i class="fab fa-windows"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-gray-800 font-heading mb-1">Backend API</h3>
+                    <p class="text-gray-600 text-base">VB.NET (ASP.NET Web API atau .NET Core) untuk logika bisnis yang
+                        kuat.</p>
+                </div>
+            </div>
+            <!-- Row 3: Database -->
+            <div class="spec-row sql">
+                <div class="icon-container">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-gray-800 font-heading mb-1">Database System</h3>
+                    <p class="text-gray-600 text-base">Microsoft SQL Server untuk penyimpanan data yang aman, skalabel,
+                        dan relasional.</p>
+                </div>
+            </div>
+            <!-- Row 4: Architecture -->
+            <div class="spec-row api">
+                <div class="icon-container">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-gray-800 font-heading mb-1">System Architecture</h3>
+                    <p class="text-gray-600 text-base">RESTful API dengan JWT Authentication untuk komunikasi data yang
+                        aman dan standar.</p>
+                </div>
+            </div>
+            <!-- Row 5: Localization -->
+            <div class="spec-row i18n">
+                <div class="icon-container">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-gray-800 font-heading mb-1">Localization Strategy</h3>
+                    <p class="text-gray-600 text-base">Implementasi i18n (Internationalization) untuk peralihan bahasa
+                        dinamis (English, Hindi, Arabic).</p>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Logo/Info -->
+        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+            <p>Spesifikasi Teknis • Januari 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>

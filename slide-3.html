@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Pemahaman Kebutuhan Klien</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 30px 80px;
+            /* Reduced top/bottom padding to fit 5 items */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-card {
+            background: #fff;
+            border-left: 6px solid #3B82F6;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .icon-circle {
+            width: 50px;
+            /* Slightly smaller */
+            height: 50px;
+            /* Slightly smaller */
+            border-radius: 50%;
+            background-color: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3B82F6;
+            font-size: 20px;
+            /* Slightly smaller */
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.05;
+            font-size: 400px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Pemahaman Kebutuhan Klien</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-bullseye watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area relative z-10">
+            <div class="grid grid-cols-1 gap-4 max-w-5xl mx-auto w-full"> <!-- Reduced gap from 6 to 4 -->
+                <!-- Item 1: Global Interface -->
+                <div class="info-card p-4 flex items-center rounded-r-lg"> <!-- Reduced padding -->
+                    <div class="icon-circle mr-5 flex-shrink-0">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">Global Platform</p>
+                        <p class="text-xl font-bold text-gray-800 font-heading">Customer-facing interface untuk
+                            pelacakan pengiriman global</p>
+                    </div>
+                </div>
+                <!-- Item 2: Access Levels -->
+                <div class="info-card p-4 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-5 flex-shrink-0">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">Akses Pengguna</p>
+                        <p class="text-xl font-bold text-gray-800 font-heading">Dua level akses: Public Guest &amp;
+                            Registered Members</p>
+                    </div>
+                </div>
+                <!-- Item 3: Multilingual -->
+                <div class="info-card p-4 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-5 flex-shrink-0">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">Lokalisasi</p>
+                        <p class="text-xl font-bold text-gray-800 font-heading">Multilingual (English, Hindi, Arabic)
+                            dengan dukungan RTL penuh</p>
+                    </div>
+                </div>
+                <!-- Item 4: Performance -->
+                <div class="info-card p-4 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-5 flex-shrink-0">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">Kualitas Sistem</p>
+                        <p class="text-xl font-bold text-gray-800 font-heading">High performance &amp; security sebagai
+                            prioritas utama</p>
+                    </div>
+                </div>
+                <!-- Item 5: Timeline -->
+                <div class="info-card p-4 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-5 flex-shrink-0">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 uppercase font-bold tracking-wider mb-1">Timeline &amp; Durasi
+                        </p>
+                        <div class="flex items-center">
+                            <p class="text-xl font-bold text-gray-800 font-heading">Target RFP 4–6 minggu</p>
+                            <span
+                                class="ml-3 px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-full">Proposal
+                                Kami: 8 Minggu (Recommended)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Logo/Info -->
+        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+            <p>Proposal Pemahaman RFP • Januari 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>

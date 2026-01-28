@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Multilingual &amp; RTL Implementation</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;family=Noto+Sans+Arabic:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .font-arabic {
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 30px 60px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Language Cards */
+        .lang-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            flex: 1;
+            margin: 0 10px;
+        }
+
+        .lang-card:first-child {
+            margin-left: 0;
+        }
+
+        .lang-card:last-child {
+            margin-right: 0;
+        }
+
+        .lang-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+
+        /* Demo Section */
+        .demo-container {
+            flex: 1;
+            background-color: #F3F4F6;
+            border-radius: 16px;
+            margin: 20px 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .mockup-window {
+            width: 45%;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 280px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .window-header {
+            height: 30px;
+            background: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        /* UI Elements Mockup */
+        .ui-nav {
+            height: 40px;
+            background: #0B1E3B;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            color: white;
+        }
+
+        .ui-body {
+            padding: 15px;
+            display: flex;
+            flex: 1;
+        }
+
+        .ui-sidebar {
+            width: 60px;
+            background: #f8fafc;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .ui-content {
+            flex: 1;
+            margin: 0 15px;
+        }
+
+        .ui-form-group {
+            margin-bottom: 12px;
+        }
+
+        .ui-label {
+            height: 8px;
+            width: 60px;
+            background: #cbd5e1;
+            border-radius: 2px;
+            margin-bottom: 4px;
+        }
+
+        .ui-input {
+            height: 24px;
+            width: 100%;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .ui-btn {
+            height: 24px;
+            width: 80px;
+            background: #3B82F6;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        /* RTL Specifics */
+        .rtl-layout {
+            direction: rtl;
+        }
+
+        .rtl-layout .ui-nav {
+            flex-direction: row-reverse;
+        }
+
+        /* Visual trick for mockup */
+        .rtl-layout .ui-content {
+            margin: 0 15px;
+        }
+
+        .switch-indicator {
+            width: 60px;
+            height: 60px;
+            background: #3B82F6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        /* Features Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #3B82F6;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.03;
+            font-size: 350px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Multilingual &amp; RTL Implementation</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-language watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area relative z-10">
+            <!-- Language Pills -->
+            <div class="flex w-full mb-4">
+                <div class="lang-card">
+                    <div class="lang-icon bg-blue-100 text-blue-700">En</div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">English</h3>
+                        <p class="text-xs text-gray-500">Default (LTR)</p>
+                    </div>
+                </div>
+                <div class="lang-card">
+                    <div class="lang-icon bg-orange-100 text-orange-600">अ</div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">Hindi</h3>
+                        <p class="text-xs text-gray-500">Support (LTR)</p>
+                    </div>
+                </div>
+                <div class="lang-card" style="border-color: #3B82F6; background-color: #EFF6FF;">
+                    <div class="lang-icon bg-green-100 text-green-700">ع</div>
+                    <div>
+                        <h3 class="font-bold text-gray-800">Arabic</h3>
+                        <p class="text-xs text-gray-500">Native Support (RTL)</p>
+                    </div>
+                    <span class="badge bg-blue-600 text-white ml-auto">FOCUS</span>
+                </div>
+            </div>
+            <!-- Visual Demo -->
+            <div class="demo-container">
+                <!-- LTR Mockup -->
+                <div class="mockup-window mr-10">
+                    <div class="window-header">
+                        <div class="dot bg-red-400"></div>
+                        <div class="dot bg-yellow-400"></div>
+                        <div class="dot bg-green-400"></div>
+                        <span class="text-xs text-gray-400 ml-2">English Interface</span>
+                    </div>
+                    <div class="ui-nav justify-between">
+                        <div class="font-bold text-sm">LOGO</div>
+                        <div class="text-xs opacity-75">Logout</div>
+                    </div>
+                    <div class="ui-body">
+                        <div class="ui-sidebar"></div>
+                        <div class="ui-content">
+                            <div class="flex justify-between mb-4">
+                                <div class="h-4 w-24 bg-gray-200 rounded"></div>
+                            </div>
+                            <div class="ui-form-group">
+                                <div class="ui-label"></div>
+                                <div class="ui-input"></div>
+                            </div>
+                            <div class="ui-form-group">
+                                <div class="ui-label w-20"></div>
+                                <div class="ui-input"></div>
+                            </div>
+                            <div class="ui-btn"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Switch Indicator -->
+                <div class="switch-indicator">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <!-- RTL Mockup -->
+                <div class="mockup-window ml-10 rtl-layout">
+                    <div class="window-header" style="direction: ltr; flex-direction: row-reverse;">
+                        <div class="dot bg-red-400 ml-0 mr-1.5"></div>
+                        <div class="dot bg-yellow-400 mr-1.5"></div>
+                        <div class="dot bg-green-400 mr-2"></div>
+                        <span class="text-xs text-gray-400 mr-auto">Arabic Interface</span>
+                    </div>
+                    <div class="ui-nav justify-between font-arabic">
+                        <div class="font-bold text-sm">شعار</div>
+                        <div class="text-xs opacity-75">خروج</div>
+                    </div>
+                    <div class="ui-body">
+                        <div class="ui-sidebar"></div>
+                        <div class="ui-content">
+                            <div class="flex justify-between mb-4">
+                                <div class="h-4 w-24 bg-gray-200 rounded ml-auto"></div>
+                            </div>
+                            <div class="ui-form-group">
+                                <div class="ui-label ml-auto"></div>
+                                <div class="ui-input"></div>
+                            </div>
+                            <div class="ui-form-group">
+                                <div class="ui-label w-20 ml-auto"></div>
+                                <div class="ui-input"></div>
+                            </div>
+                            <div class="ui-btn mr-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Technical Features -->
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4 class="font-bold text-gray-800 text-sm mb-1"><i
+                            class="fas fa-magic text-blue-500 mr-2"></i>Dynamic RTL</h4>
+                    <p class="text-xs text-gray-600">Layout, sidebar, dan form otomatis 'flip' saat Bahasa Arab dipilih.
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <h4 class="font-bold text-gray-800 text-sm mb-1"><i
+                            class="fas fa-sync-alt text-blue-500 mr-2"></i>Seamless Switch</h4>
+                    <p class="text-xs text-gray-600">Perpindahan bahasa instan tanpa refresh halaman (i18n).</p>
+                </div>
+                <div class="feature-item">
+                    <h4 class="font-bold text-gray-800 text-sm mb-1"><i class="fas fa-font text-blue-500 mr-2"></i>Font
+                        Optimization</h4>
+                    <p class="text-xs text-gray-600">Dukungan font Noto Sans Arabic untuk legibilitas maksimal.</p>
+                </div>
+                <div class="feature-item">
+                    <h4 class="font-bold text-gray-800 text-sm mb-1"><i
+                            class="fas fa-columns text-blue-500 mr-2"></i>Layout Mirroring</h4>
+                    <p class="text-xs text-gray-600">Mirroring total untuk padding, margin, dan posisi icon.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Logo/Info -->
+        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+            <p>Technical Strategy • Multilingual Support • Januari 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>

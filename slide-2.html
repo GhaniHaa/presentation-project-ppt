@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Overview Proyek</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 50px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-card {
+            background: #fff;
+            border-left: 6px solid #3B82F6;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3B82F6;
+            font-size: 24px;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.05;
+            font-size: 400px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Overview Proyek</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-project-diagram watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area relative z-10">
+            <div class="grid grid-cols-1 gap-6 max-w-5xl mx-auto w-full">
+                <!-- Item 1: Project Name -->
+                <div class="info-card p-6 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-6 flex-shrink-0">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-1">Nama Proyek</p>
+                        <p class="text-2xl font-bold text-gray-800 font-heading">Multilingual Logistics &amp; Shipment
+                            Tracking Website</p>
+                    </div>
+                </div>
+                <!-- Item 2: Client -->
+                <div class="info-card p-6 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-6 flex-shrink-0">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-1">Klien</p>
+                        <p class="text-2xl font-bold text-gray-800 font-heading">Dynamix Code <span
+                                class="text-lg text-gray-500 font-normal ml-2">(untuk Konnect Logistics)</span></p>
+                    </div>
+                </div>
+                <!-- Item 3: Duration -->
+                <div class="info-card p-6 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-6 flex-shrink-0">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-1">Durasi Pengerjaan</p>
+                        <p class="text-2xl font-bold text-gray-800 font-heading">8 Minggu <span
+                                class="text-sm bg-blue-100 text-blue-800 py-1 px-3 rounded-full ml-3 font-semibold align-middle">Accelerated
+                                Timeline</span></p>
+                    </div>
+                </div>
+                <!-- Item 4: Platform -->
+                <div class="info-card p-6 flex items-center rounded-r-lg">
+                    <div class="icon-circle mr-6 flex-shrink-0">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500 uppercase font-bold tracking-wider mb-1">Platform</p>
+                        <p class="text-2xl font-bold text-gray-800 font-heading">Web-based Tracking System</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Logo/Info -->
+        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+            <p>Proposal Pemahaman RFP • Januari 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>

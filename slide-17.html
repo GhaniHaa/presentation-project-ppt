@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Warranty &amp; Support</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero Banner for Warranty */
+        .warranty-banner {
+            background-color: #EFF6FF;
+            border: 2px solid #DBEAFE;
+            border-radius: 16px;
+            padding: 25px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .warranty-period-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .warranty-icon-large {
+            width: 80px;
+            height: 80px;
+            background-color: #3B82F6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-right: 25px;
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+        }
+
+        .warranty-text h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            color: #1E3A8A;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .warranty-text p {
+            color: #6B7280;
+            font-size: 16px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .warranty-badge {
+            background-color: #D1FAE5;
+            color: #059669;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #6EE7B7;
+        }
+
+        /* Detail Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            flex: 1;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E5E7EB;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .header-coverage {
+            background-color: #F0FDF4;
+            color: #15803D;
+        }
+
+        .header-exclusion {
+            background-color: #FEF2F2;
+            color: #B91C1C;
+        }
+
+        .header-support {
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 12px;
+            background-color: white;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .card-body {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #4B5563;
+            line-height: 1.5;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .list-icon {
+            margin-right: 12px;
+            margin-top: 3px;
+            font-size: 14px;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.03;
+            font-size: 350px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* SLA Box within Support Card */
+        .sla-box {
+            background-color: #F8FAFC;
+            border: 1px dashed #94A3B8;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        .sla-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .sla-label {
+            color: #64748B;
+        }
+
+        .sla-value {
+            font-weight: 700;
+            color: #334155;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Warranty &amp; Support</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-shield-alt watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area">
+            <!-- Warranty Period Banner -->
+            <div class="warranty-banner">
+                <div class="warranty-period-box">
+                    <div class="warranty-icon-large">
+                        <i class="fas fa-check-shield"></i>
+                    </div>
+                    <div class="warranty-text">
+                        <h2>3 Months Free Warranty</h2>
+                        <p>Komitmen kami untuk stabilitas sistem pasca-peluncuran</p>
+                    </div>
+                </div>
+                <div class="warranty-badge">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    <span>Start: Upon Final Go-Live</span>
+                </div>
+            </div>
+            <!-- Details Grid -->
+            <div class="cards-grid">
+                <!-- Coverage Card -->
+                <div class="info-card" style="border-top: 4px solid #10B981;">
+                    <div class="card-header header-coverage">
+                        <div class="card-icon text-green-600">
+                            <i class="fas fa-umbrella"></i>
+                        </div>
+                        <h3 class="card-title">Included Coverage</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle list-icon text-green-500"></i>
+                                <div>
+                                    <strong class="block text-gray-800">Bug Fixes</strong>
+                                    <p>Perbaikan error atau bug yang ditemukan pada fitur yang disepakati.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle list-icon text-green-500"></i>
+                                <div>
+                                    <strong class="block text-gray-800">System Stability</strong>
+                                    <p>Penanganan masalah performa atau downtime akibat kode program.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-check-circle list-icon text-green-500"></i>
+                                <div>
+                                    <strong class="block text-gray-800">Minor Adjustments</strong>
+                                    <p>Penyesuaian kecil pada UI/text tanpa mengubah logika utama.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Exclusions Card -->
+                <div class="info-card" style="border-top: 4px solid #EF4444;">
+                    <div class="card-header header-exclusion">
+                        <div class="card-icon text-red-600">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h3 class="card-title">Exclusions</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <i class="fas fa-times-circle list-icon text-red-500"></i>
+                                <div>
+                                    <strong class="block text-gray-800">New Features</strong>
+                                    <p>Penambahan modul atau fungsionalitas baru di luar scope awal.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-times-circle list-icon text-red-500"></i>
+                                <div>
+                                    <strong class="block text-gray-800">Scope Changes</strong>
+                                    <p>Perubahan besar pada alur bisnis atau desain yang telah disetujui.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item">
+                                <i class="fas fa-times-circle list-icon text-red-500"></i>
+                                <div>
+                                    <strong class="block text-gray-800">Server Management</strong>
+                                    <p>Maintenance infrastruktur server atau hosting (tanggung jawab klien).</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Support & SLA Card -->
+                <div class="info-card" style="border-top: 4px solid #3B82F6;">
+                    <div class="card-header header-support">
+                        <div class="card-icon text-blue-600">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="card-title">Support &amp; SLA</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-sm text-gray-600 mb-4">Dukungan teknis responsif selama masa garansi untuk
+                            memastikan operasional lancar.</p>
+                        <div class="sla-box">
+                            <h4 class="text-xs font-bold text-blue-800 uppercase mb-2 border-b border-blue-200 pb-1">
+                                Response Time Target</h4>
+                            <div class="sla-item">
+                                <span class="sla-label"><i class="fas fa-exclamation-circle text-red-400 mr-1"></i>
+                                    Critical Issue</span>
+                                <span class="sla-value">&lt; 4 Hours</span>
+                            </div>
+                            <div class="sla-item">
+                                <span class="sla-label"><i class="fas fa-exclamation-triangle text-yellow-400 mr-1"></i>
+                                    High Priority</span>
+                                <span class="sla-value">&lt; 24 Hours</span>
+                            </div>
+                            <div class="sla-item">
+                                <span class="sla-label"><i class="fas fa-info-circle text-blue-400 mr-1"></i> General
+                                    Inquiry</span>
+                                <span class="sla-value">&lt; 48 Hours</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-center space-x-4 text-gray-500 text-lg">
+                            <i class="fas fa-envelope hover:text-blue-600"></i>
+                            <i class="fab fa-whatsapp hover:text-green-600"></i>
+                            <i class="fas fa-phone-alt hover:text-blue-800"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer Info -->
+            <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+                <p>Post-Launch Support • Quality Assurance • Januari 2026</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

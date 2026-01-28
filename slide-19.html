@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Key Differentiators</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-bg {
+            background-color: #0B1E3B;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .header-accent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #3B82F6;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Grid Layout */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            flex: 1;
+        }
+
+        .pillar-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #E5E7EB;
+            padding: 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #3B82F6;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #E5E7EB;
+            transition: background-color 0.3s ease;
+        }
+
+        .pillar-card:hover::before {
+            background-color: #3B82F6;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        /* Card Variations */
+        .card-timeline .icon-box {
+            background-color: #EFF6FF;
+            color: #2563EB;
+        }
+
+        .card-team .icon-box {
+            background-color: #F0FDF4;
+            color: #16A34A;
+        }
+
+        .card-tech .icon-box {
+            background-color: #FEF3C7;
+            color: #D97706;
+        }
+
+        .card-rtl .icon-box {
+            background-color: #F3E8FF;
+            color: #9333EA;
+        }
+
+        .card-doc .icon-box {
+            background-color: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .card-delivery .icon-box {
+            background-color: #FFE4E6;
+            color: #E11D48;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .check-icon {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            color: #D1D5DB;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .pillar-card:hover .check-icon {
+            color: #3B82F6;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            opacity: 0.03;
+            font-size: 350px;
+            color: #0B1E3B;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: #4B5563;
+            margin-bottom: 30px;
+            max-width: 900px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Header -->
+        <div class="header-bg">
+            <h1 class="text-4xl font-bold text-white font-heading">Key Differentiators</h1>
+            <div class="header-accent"></div>
+        </div>
+        <!-- Watermark -->
+        <i class="fas fa-gem watermark"></i>
+        <!-- Main Content -->
+        <div class="content-area">
+            <p class="intro-text">
+                Mengapa solusi kami adalah pilihan terbaik untuk Dynamix Code dan Konnect Logistics? Berikut adalah 6
+                keunggulan strategis kami:
+            </p>
+            <div class="pillars-grid">
+                <!-- 1. Realistic Timeline -->
+                <div class="pillar-card card-timeline">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3 class="card-title">Realistic Timeline</h3>
+                    <p class="card-desc">
+                        Timeline 8 minggu yang diusulkan mencakup buffer memadai untuk Quality Assurance (QA) dan UAT,
+                        memastikan deployment yang stabil dan minim bug pasca-launching.
+                    </p>
+                </div>
+                <!-- 2. Experienced Team -->
+                <div class="pillar-card card-team">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3 class="card-title">Parallel Development</h3>
+                    <p class="card-desc">
+                        Tim Frontend dan Backend bekerja secara simultan dengan arsitektur yang terpisah (Decoupled
+                        Architecture), mempercepat proses tanpa mengorbankan kualitas kode.
+                    </p>
+                </div>
+                <!-- 3. Tech Stack Expertise -->
+                <div class="pillar-card card-tech">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fab fa-windows"></i>
+                    </div>
+                    <h3 class="card-title">Proven .NET Expertise</h3>
+                    <p class="card-desc">
+                        Pengalaman mendalam dalam ekosistem Microsoft (.NET + SQL Server) menjamin performa tinggi,
+                        keamanan enterprise, dan skalabilitas jangka panjang sesuai standar industri.
+                    </p>
+                </div>
+                <!-- 4. RTL Focus -->
+                <div class="pillar-card card-rtl">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 class="card-title">Native RTL Support</h3>
+                    <p class="card-desc">
+                        Pendekatan "RTL First" dalam desain UI/UX untuk memastikan pengalaman pengguna berbahasa Arab
+                        yang natural, bukan sekadar mirror translation dari layout Inggris.
+                    </p>
+                </div>
+                <!-- 5. Comprehensive Docs -->
+                <div class="pillar-card card-doc">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3 class="card-title">Full Documentation</h3>
+                    <p class="card-desc">
+                        Deliverables lengkap mencakup Technical Manual, API Documentation (Postman), dan ERD, memudahkan
+                        tim internal klien untuk maintenance mandiri di masa depan.
+                    </p>
+                </div>
+                <!-- 6. Clear Deliverables -->
+                <div class="pillar-card card-delivery">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3 class="card-title">Milestone-Based Delivery</h3>
+                    <p class="card-desc">
+                        Struktur project management yang transparan dengan milestone deliverables yang jelas pada setiap
+                        fase pembayaran, memberikan keamanan dan kontrol bagi klien.
+                    </p>
+                </div>
+            </div>
+            <!-- Footer Info -->
+            <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+                <p>Value Proposition • Competitive Advantage • Januari 2026</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
