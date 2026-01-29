@@ -5,10 +5,10 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Warranty &amp; Support</title>
+    <title>Payment Milestone</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
         rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
     <style>
@@ -58,163 +58,167 @@
             padding: 40px 60px;
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            justify-content: center;
             position: relative;
             z-index: 10;
         }
 
-        /* Hero Banner for Warranty */
-        .warranty-banner {
-            background-color: #EFF6FF;
-            border: 2px solid #DBEAFE;
-            border-radius: 16px;
-            padding: 25px 40px;
+        /* Milestone Container */
+        .milestone-wrapper {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            align-items: stretch;
+            position: relative;
+            margin-top: 20px;
+            gap: 20px;
         }
 
-        .warranty-period-box {
+        /* Connecting Line Background */
+        .connector-line {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            right: 50px;
+            height: 4px;
+            background-color: #E5E7EB;
+            z-index: 0;
+        }
+
+        /* Milestone Card */
+        .milestone-card {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 0;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            border: 1px solid #F3F4F6;
             display: flex;
-            align-items: center;
+            flex-direction: column;
         }
 
-        .warranty-icon-large {
+        .milestone-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Card Header with Percentage */
+        .card-header {
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+
+        .header-1 {
+            background-color: #3B82F6;
+        }
+
+        /* Blue */
+        .header-2 {
+            background-color: #6366F1;
+        }
+
+        /* Indigo */
+        .header-3 {
+            background-color: #10B981;
+        }
+
+        /* Green */
+
+        .percentage-circle {
             width: 80px;
             height: 80px;
-            background-color: #3B82F6;
-            color: white;
+            background-color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
-            margin-right: 25px;
-            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
-        }
-
-        .warranty-text h2 {
+            margin: 0 auto 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             font-family: 'Montserrat', sans-serif;
             font-weight: 800;
-            font-size: 32px;
-            color: #1E3A8A;
-            margin: 0;
-            line-height: 1.1;
+            font-size: 24px;
         }
 
-        .warranty-text p {
-            color: #6B7280;
-            font-size: 16px;
-            margin-top: 5px;
-            font-weight: 600;
+        .text-blue {
+            color: #3B82F6;
         }
 
-        .warranty-badge {
-            background-color: #D1FAE5;
-            color: #059669;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            border: 1px solid #6EE7B7;
+        .text-indigo {
+            color: #6366F1;
         }
 
-        /* Detail Cards Grid */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+        .text-green {
+            color: #10B981;
+        }
+
+        .milestone-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 25px 20px;
+            text-align: center;
             flex: 1;
-        }
-
-        .info-card {
-            background: white;
-            border-radius: 12px;
-            padding: 0;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            border: 1px solid #E5E7EB;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
-            transition: transform 0.2s;
+            justify-content: space-between;
         }
 
-        .info-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        .milestone-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1F2937;
+            margin-bottom: 8px;
         }
 
-        .card-header {
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            border-bottom: 1px solid #F3F4F6;
+        .milestone-desc {
+            font-size: 13px;
+            color: #6B7280;
+            line-height: 1.5;
+            margin-bottom: 20px;
         }
 
-        .header-coverage {
-            background-color: #F0FDF4;
-            color: #15803D;
-        }
-
-        .header-exclusion {
-            background-color: #FEF2F2;
-            color: #B91C1C;
-        }
-
-        .header-support {
-            background-color: #EFF6FF;
-            color: #1D4ED8;
-        }
-
-        .card-icon {
-            width: 36px;
-            height: 36px;
+        .price-tag {
+            background-color: #F8FAFC;
+            padding: 12px;
             border-radius: 8px;
+            border: 1px dashed #CBD5E1;
+        }
+
+        .price-label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #94A3B8;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .price-value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #0B1E3B;
+        }
+
+        /* Flow Arrow */
+        .flow-arrow {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
-            margin-right: 12px;
-            background-color: white;
-        }
-
-        .card-title {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 16px;
-        }
-
-        .card-body {
-            padding: 24px;
-            flex: 1;
-        }
-
-        .feature-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 16px;
-            font-size: 14px;
-            color: #4B5563;
-            line-height: 1.5;
-        }
-
-        .feature-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .list-icon {
-            margin-right: 12px;
-            margin-top: 3px;
-            font-size: 14px;
+            color: #CBD5E1;
+            font-size: 24px;
+            margin: 0 5px;
+            z-index: 5;
         }
 
         .watermark {
@@ -228,29 +232,16 @@
             pointer-events: none;
         }
 
-        /* SLA Box within Support Card */
-        .sla-box {
-            background-color: #F8FAFC;
-            border: 1px dashed #94A3B8;
-            border-radius: 8px;
-            padding: 12px;
-            margin-top: 15px;
-        }
-
-        .sla-item {
+        .total-summary {
+            margin-top: 40px;
+            background-color: #0B1E3B;
+            border-radius: 12px;
+            padding: 20px 40px;
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
-            margin-bottom: 5px;
-        }
-
-        .sla-label {
-            color: #64748B;
-        }
-
-        .sla-value {
-            font-weight: 700;
-            color: #334155;
+            align-items: center;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(11, 30, 59, 0.2);
         }
     </style>
 </head>
@@ -259,140 +250,111 @@
     <div class="slide-container">
         <!-- Header -->
         <div class="header-bg">
-            <h1 class="text-4xl font-bold text-white font-heading">Warranty &amp; Support</h1>
+            <h1 class="text-4xl font-bold text-white font-heading">Payment Milestone</h1>
             <div class="header-accent"></div>
         </div>
         <!-- Watermark -->
-        <i class="fas fa-shield-alt watermark"></i>
+        <i class="fas fa-hand-holding-usd watermark"></i>
         <!-- Main Content -->
         <div class="content-area">
-            <!-- Warranty Period Banner -->
-            <div class="warranty-banner">
-                <div class="warranty-period-box">
-                    <div class="warranty-icon-large">
-                        <i class="fas fa-check-shield"></i>
+            <div class="mb-2">
+                <p class="text-gray-600 text-lg">Struktur pembayaran dibagi menjadi 3 tahap berdasarkan progress
+                    deliverables:</p>
+            </div>
+            <!-- Milestones -->
+            <div class="milestone-wrapper">
+                <!-- Card 1: Kick-off -->
+                <div class="milestone-card">
+                    <div class="card-header header-1">
+                        <div class="milestone-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="percentage-circle text-blue">20%</div>
+                        <div class="text-sm font-semibold opacity-90">TAHAP 1</div>
                     </div>
-                    <div class="warranty-text">
-                        <h2>3 Months Free Warranty</h2>
-                        <p>Komitmen kami untuk stabilitas sistem pasca-peluncuran</p>
+                    <div class="card-body">
+                        <div>
+                            <h3 class="milestone-title">Project Kick-off</h3>
+                            <p class="milestone-desc">
+                                Pembayaran uang muka (DP) setelah penandatanganan kontrak dan persetujuan timeline
+                                project.
+                            </p>
+                        </div>
+                        <div class="price-tag">
+                            <span class="price-label">Amount</span>
+                            <div class="price-value">Rp 17.680.000</div>
+                        </div>
                     </div>
                 </div>
-                <div class="warranty-badge">
-                    <i class="fas fa-calendar-check mr-2"></i>
-                    <span>Start: Upon Final Go-Live</span>
+                <!-- Arrow -->
+                <div class="flow-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <!-- Card 2: Feature Completion -->
+                <div class="milestone-card">
+                    <div class="card-header header-2">
+                        <div class="milestone-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="percentage-circle text-indigo">60%</div>
+                        <div class="text-sm font-semibold opacity-90">TAHAP 2</div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3 class="milestone-title">Feature Completion</h3>
+                            <p class="milestone-desc">
+                                Pembayaran progress setelah semua fitur utama (Public Tracking, Member Portal, Admin)
+                                selesai didevelop.
+                            </p>
+                        </div>
+                        <div class="price-tag">
+                            <span class="price-label">Amount</span>
+                            <div class="price-value">Rp 53.040.000</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Arrow -->
+                <div class="flow-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <!-- Card 3: Final Delivery -->
+                <div class="milestone-card">
+                    <div class="card-header header-3">
+                        <div class="milestone-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="percentage-circle text-green">20%</div>
+                        <div class="text-sm font-semibold opacity-90">TAHAP 3</div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3 class="milestone-title">Final Delivery</h3>
+                            <p class="milestone-desc">
+                                Pelunasan setelah UAT selesai, deployment ke server production/test, dan handover source
+                                code.
+                            </p>
+                        </div>
+                        <div class="price-tag">
+                            <span class="price-label">Amount</span>
+                            <div class="price-value">Rp 17.680.000</div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <!-- Details Grid -->
-            <div class="cards-grid">
-                <!-- Coverage Card -->
-                <div class="info-card" style="border-top: 4px solid #10B981;">
-                    <div class="card-header header-coverage">
-                        <div class="card-icon text-green-600">
-                            <i class="fas fa-umbrella"></i>
-                        </div>
-                        <h3 class="card-title">Included Coverage</h3>
+            <!-- Total Summary -->
+            <div class="total-summary">
+                <div class="flex items-center">
+                    <div
+                        class="w-12 h-12 rounded-full bg-yellow-400 flex items-center justify-center text-blue-900 mr-4 text-xl">
+                        <i class="fas fa-file-contract"></i>
                     </div>
-                    <div class="card-body">
-                        <ul class="feature-list">
-                            <li class="feature-item">
-                                <i class="fas fa-check-circle list-icon text-green-500"></i>
-                                <div>
-                                    <strong class="block text-gray-800">Bug Fixes</strong>
-                                    <p>Perbaikan error atau bug yang ditemukan pada fitur yang disepakati.</p>
-                                </div>
-                            </li>
-                            <li class="feature-item">
-                                <i class="fas fa-check-circle list-icon text-green-500"></i>
-                                <div>
-                                    <strong class="block text-gray-800">System Stability</strong>
-                                    <p>Penanganan masalah performa atau downtime akibat kode program.</p>
-                                </div>
-                            </li>
-                            <li class="feature-item">
-                                <i class="fas fa-check-circle list-icon text-green-500"></i>
-                                <div>
-                                    <strong class="block text-gray-800">Minor Adjustments</strong>
-                                    <p>Penyesuaian kecil pada UI/text tanpa mengubah logika utama.</p>
-                                </div>
-                            </li>
-                        </ul>
+                    <div>
+                        <h4 class="font-bold text-lg">Total Contract Value</h4>
+                        <p class="text-sm text-blue-200">Fixed Cost Project</p>
                     </div>
                 </div>
-                <!-- Exclusions Card -->
-                <div class="info-card" style="border-top: 4px solid #EF4444;">
-                    <div class="card-header header-exclusion">
-                        <div class="card-icon text-red-600">
-                            <i class="fas fa-ban"></i>
-                        </div>
-                        <h3 class="card-title">Exclusions</h3>
-                    </div>
-                    <div class="card-body">
-                        <ul class="feature-list">
-                            <li class="feature-item">
-                                <i class="fas fa-times-circle list-icon text-red-500"></i>
-                                <div>
-                                    <strong class="block text-gray-800">New Features</strong>
-                                    <p>Penambahan modul atau fungsionalitas baru di luar scope awal.</p>
-                                </div>
-                            </li>
-                            <li class="feature-item">
-                                <i class="fas fa-times-circle list-icon text-red-500"></i>
-                                <div>
-                                    <strong class="block text-gray-800">Scope Changes</strong>
-                                    <p>Perubahan besar pada alur bisnis atau desain yang telah disetujui.</p>
-                                </div>
-                            </li>
-                            <li class="feature-item">
-                                <i class="fas fa-times-circle list-icon text-red-500"></i>
-                                <div>
-                                    <strong class="block text-gray-800">Server Management</strong>
-                                    <p>Maintenance infrastruktur server atau hosting (tanggung jawab klien).</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Support & SLA Card -->
-                <div class="info-card" style="border-top: 4px solid #3B82F6;">
-                    <div class="card-header header-support">
-                        <div class="card-icon text-blue-600">
-                            <i class="fas fa-headset"></i>
-                        </div>
-                        <h3 class="card-title">Support &amp; SLA</h3>
-                    </div>
-                    <div class="card-body">
-                        <p class="text-sm text-gray-600 mb-4">Dukungan teknis responsif selama masa garansi untuk
-                            memastikan operasional lancar.</p>
-                        <div class="sla-box">
-                            <h4 class="text-xs font-bold text-blue-800 uppercase mb-2 border-b border-blue-200 pb-1">
-                                Response Time Target</h4>
-                            <div class="sla-item">
-                                <span class="sla-label"><i class="fas fa-exclamation-circle text-red-400 mr-1"></i>
-                                    Critical Issue</span>
-                                <span class="sla-value">&lt; 4 Hours</span>
-                            </div>
-                            <div class="sla-item">
-                                <span class="sla-label"><i class="fas fa-exclamation-triangle text-yellow-400 mr-1"></i>
-                                    High Priority</span>
-                                <span class="sla-value">&lt; 24 Hours</span>
-                            </div>
-                            <div class="sla-item">
-                                <span class="sla-label"><i class="fas fa-info-circle text-blue-400 mr-1"></i> General
-                                    Inquiry</span>
-                                <span class="sla-value">&lt; 48 Hours</span>
-                            </div>
-                        </div>
-                        <div class="mt-4 flex items-center justify-center space-x-4 text-gray-500 text-lg">
-                            <i class="fas fa-envelope hover:text-blue-600"></i>
-                            <i class="fab fa-whatsapp hover:text-green-600"></i>
-                            <i class="fas fa-phone-alt hover:text-blue-800"></i>
-                        </div>
-                    </div>
+                <div class="text-right">
+                    <div class="text-3xl font-bold font-heading text-yellow-400">Rp 88.400.000</div>
+                    <p class="text-xs text-blue-200 mt-1">*Harga belum termasuk PPN (jika berlaku)</p>
                 </div>
             </div>
             <!-- Footer Info -->
             <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
-                <p>Post-Launch Support • Quality Assurance • Januari 2026</p>
+                <p>Payment Terms • Milestone Based • Januari 2026</p>
             </div>
         </div>
     </div>

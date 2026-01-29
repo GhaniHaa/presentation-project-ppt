@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Next Steps</title>
+    <title>Key Differentiators</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap"
@@ -55,185 +55,124 @@
 
         .content-area {
             flex: 1;
-            padding: 40px 80px;
-            display: flex;
-            position: relative;
-            z-index: 10;
-            justify-content: center;
-        }
-
-        /* Timeline Styles */
-        .timeline-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 1000px;
-            padding-left: 20px;
-        }
-
-        /* Vertical Line */
-        .timeline-line {
-            position: absolute;
-            left: 200px;
-            top: 20px;
-            bottom: 40px;
-            width: 4px;
-            background-color: #E5E7EB;
-            z-index: 0;
-        }
-
-        .timeline-progress {
-            position: absolute;
-            left: 200px;
-            top: 20px;
-            height: 15%;
-            /* Visual indicator of start */
-            width: 4px;
-            background-color: #3B82F6;
-            z-index: 1;
-        }
-
-        .step-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .step-item:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Date Column */
-        .step-date {
-            width: 160px;
-            text-align: right;
-            padding-right: 30px;
-            font-family: 'Montserrat', sans-serif;
+            padding: 40px 60px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            height: 100%;
+            position: relative;
+            z-index: 10;
         }
 
-        .date-main {
-            font-weight: 700;
-            font-size: 18px;
-            color: #1F2937;
-        }
-
-        .date-sub {
-            font-size: 12px;
-            color: #6B7280;
-            margin-top: 4px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        /* Marker */
-        .step-marker {
-            width: 20px;
-            /* Relative to line position */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-right: 30px;
-        }
-
-        .marker-dot {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background-color: white;
-            border: 4px solid #D1D5DB;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 0 4px white;
-            /* Spacing from line */
-        }
-
-        .step-item.active .marker-dot {
-            border-color: #3B82F6;
-            background-color: #3B82F6;
-            transform: scale(1.2);
-            box-shadow: 0 0 0 4px #EFF6FF;
-        }
-
-        .step-item.pending .marker-dot {
-            border-color: #9CA3AF;
-        }
-
-        /* Content Card */
-        .step-card {
+        /* Grid Layout */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
             flex: 1;
+        }
+
+        .pillar-card {
             background: white;
-            border: 1px solid #E5E7EB;
             border-radius: 12px;
-            padding: 20px 24px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E5E7EB;
+            padding: 24px;
+            position: relative;
             display: flex;
-            align-items: center;
-            transition: transform 0.2s, box-shadow 0.2s;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
         }
 
-        .step-item.active .step-card {
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             border-color: #3B82F6;
-            background-color: #F0F9FF;
-            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.15);
-            transform: translateX(10px);
         }
 
-        .step-item:not(.active):hover .step-card {
-            transform: translateX(5px);
-            border-color: #CBD5E1;
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #E5E7EB;
+            transition: background-color 0.3s ease;
         }
 
-        .step-icon {
-            width: 48px;
-            height: 48px;
+        .pillar-card:hover::before {
+            background-color: #3B82F6;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
-            margin-right: 20px;
-            flex-shrink: 0;
+            font-size: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
         }
 
-        .step-item.active .step-icon {
-            background-color: #3B82F6;
-            color: white;
+        /* Card Variations */
+        .card-timeline .icon-box {
+            background-color: #EFF6FF;
+            color: #2563EB;
         }
 
-        .step-item:not(.active) .step-icon {
-            background-color: #F3F4F6;
-            color: #6B7280;
+        .card-team .icon-box {
+            background-color: #F0FDF4;
+            color: #16A34A;
         }
 
-        .step-content h3 {
+        .card-tech .icon-box {
+            background-color: #FEF3C7;
+            color: #D97706;
+        }
+
+        .card-rtl .icon-box {
+            background-color: #F3E8FF;
+            color: #9333EA;
+        }
+
+        .card-doc .icon-box {
+            background-color: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .card-delivery .icon-box {
+            background-color: #FFE4E6;
+            color: #E11D48;
+        }
+
+        .card-title {
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
             font-size: 18px;
-            color: #111827;
-            margin: 0 0 4px 0;
+            color: #1F2937;
+            margin-bottom: 8px;
         }
 
-        .step-content p {
+        .card-desc {
             font-size: 14px;
             color: #6B7280;
-            margin: 0;
-            line-height: 1.4;
+            line-height: 1.5;
+            flex: 1;
         }
 
-        .tag-optional {
-            background-color: #FEF3C7;
-            color: #D97706;
-            font-size: 10px;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-left: 10px;
-            vertical-align: middle;
+        .check-icon {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            color: #D1D5DB;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .pillar-card:hover .check-icon {
+            color: #3B82F6;
         }
 
         .watermark {
@@ -246,6 +185,13 @@
             z-index: 0;
             pointer-events: none;
         }
+
+        .intro-text {
+            font-size: 18px;
+            color: #4B5563;
+            margin-bottom: 30px;
+            max-width: 900px;
+        }
     </style>
 </head>
 
@@ -253,121 +199,95 @@
     <div class="slide-container">
         <!-- Header -->
         <div class="header-bg">
-            <h1 class="text-4xl font-bold text-white font-heading">Next Steps</h1>
+            <h1 class="text-4xl font-bold text-white font-heading">Key Differentiators</h1>
             <div class="header-accent"></div>
         </div>
         <!-- Watermark -->
-        <i class="fas fa-forward watermark"></i>
+        <i class="fas fa-gem watermark"></i>
         <!-- Main Content -->
         <div class="content-area">
-            <div class="timeline-wrapper">
-                <!-- Lines -->
-                <div class="timeline-line"></div>
-                <div class="timeline-progress"></div>
-                <!-- Step 1: Presentation (Active) -->
-                <div class="step-item active">
-                    <div class="step-date">
-                        <span class="date-main">27 Jan 2026</span>
-                        <span class="date-sub text-blue-600">Immediate</span>
+            <p class="intro-text">
+                Mengapa solusi kami adalah pilihan terbaik untuk Dynamix Code dan Konnect Logistics? Berikut adalah 6
+                keunggulan strategis kami:
+            </p>
+            <div class="pillars-grid">
+                <!-- 1. Realistic Timeline -->
+                <div class="pillar-card card-timeline">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-hourglass-half"></i>
                     </div>
-                    <div class="step-marker">
-                        <div class="marker-dot"></div>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-icon">
-                            <i class="fas fa-chalkboard-user"></i>
-                        </div>
-                        <div class="step-content">
-                            <h3>Vendor Presentation</h3>
-                            <p>Presentasi proposal, demo kapabilitas teknis, dan diskusi awal mengenai pendekatan
-                                pengembangan.</p>
-                        </div>
-                    </div>
+                    <h3 class="card-title">Realistic Timeline</h3>
+                    <p class="card-desc">
+                        Timeline 8 minggu yang diusulkan mencakup buffer memadai untuk Quality Assurance (QA) dan UAT,
+                        memastikan deployment yang stabil dan minim bug pasca-launching.
+                    </p>
                 </div>
-                <!-- Step 2: Q&A -->
-                <div class="step-item">
-                    <div class="step-date">
-                        <span class="date-main">Post-Event</span>
-                        <span class="date-sub">Follow Up</span>
+                <!-- 2. Experienced Team -->
+                <div class="pillar-card card-team">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-users-cog"></i>
                     </div>
-                    <div class="step-marker">
-                        <div class="marker-dot"></div>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-icon">
-                            <i class="fas fa-comments"></i>
-                        </div>
-                        <div class="step-content">
-                            <h3>Q&amp;A Session &amp; Clarification</h3>
-                            <p>Sesi tanya jawab mendalam untuk memastikan keselarasan pemahaman terhadap requirements
-                                RFP.</p>
-                        </div>
-                    </div>
+                    <h3 class="card-title">Parallel Development</h3>
+                    <p class="card-desc">
+                        Tim Frontend dan Backend bekerja secara simultan dengan arsitektur yang terpisah (Decoupled
+                        Architecture), mempercepat proses tanpa mengorbankan kualitas kode.
+                    </p>
                 </div>
-                <!-- Step 3: Technical Deep Dive -->
-                <div class="step-item">
-                    <div class="step-date">
-                        <span class="date-main">Optional</span>
-                        <span class="date-sub">Upon Request</span>
+                <!-- 3. Tech Stack Expertise -->
+                <div class="pillar-card card-tech">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fab fa-windows"></i>
                     </div>
-                    <div class="step-marker">
-                        <div class="marker-dot"></div>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-icon">
-                            <i class="fas fa-cogs"></i>
-                        </div>
-                        <div class="step-content">
-                            <h3>Technical Deep-dive <span class="tag-optional">Optional</span></h3>
-                            <p>Diskusi teknis spesifik mengenai arsitektur .NET, keamanan database, atau strategi
-                                integrasi RTL.</p>
-                        </div>
-                    </div>
+                    <h3 class="card-title">Proven .NET Expertise</h3>
+                    <p class="card-desc">
+                        Pengalaman mendalam dalam ekosistem Microsoft (.NET + SQL Server) menjamin performa tinggi,
+                        keamanan enterprise, dan skalabilitas jangka panjang sesuai standar industri.
+                    </p>
                 </div>
-                <!-- Step 4: Selection -->
-                <div class="step-item">
-                    <div class="step-date">
-                        <span class="date-main text-gray-400">TBA</span>
-                        <span class="date-sub">Decision</span>
+                <!-- 4. RTL Focus -->
+                <div class="pillar-card card-rtl">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-language"></i>
                     </div>
-                    <div class="step-marker">
-                        <div class="marker-dot"></div>
-                    </div>
-                    <div class="step-card bg-gray-50 border-dashed">
-                        <div class="step-icon">
-                            <i class="fas fa-clipboard-check"></i>
-                        </div>
-                        <div class="step-content">
-                            <h3>Vendor Selection</h3>
-                            <p>Pengumuman pemenang tender dan finalisasi kontrak kerjasama (Agreement Signing).</p>
-                        </div>
-                    </div>
+                    <h3 class="card-title">Native RTL Support</h3>
+                    <p class="card-desc">
+                        Pendekatan "RTL First" dalam desain UI/UX untuk memastikan pengalaman pengguna berbahasa Arab
+                        yang natural, bukan sekadar mirror translation dari layout Inggris.
+                    </p>
                 </div>
-                <!-- Step 5: Kick-off -->
-                <div class="step-item">
-                    <div class="step-date">
-                        <span class="date-main text-gray-400">TBA</span>
-                        <span class="date-sub">Start</span>
+                <!-- 5. Comprehensive Docs -->
+                <div class="pillar-card card-doc">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-book-reader"></i>
                     </div>
-                    <div class="step-marker">
-                        <div class="marker-dot"></div>
+                    <h3 class="card-title">Full Documentation</h3>
+                    <p class="card-desc">
+                        Deliverables lengkap mencakup Technical Manual, API Documentation (Postman), dan ERD, memudahkan
+                        tim internal klien untuk maintenance mandiri di masa depan.
+                    </p>
+                </div>
+                <!-- 6. Clear Deliverables -->
+                <div class="pillar-card card-delivery">
+                    <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="icon-box">
+                        <i class="fas fa-box-open"></i>
                     </div>
-                    <div class="step-card bg-gray-50 border-dashed">
-                        <div class="step-icon">
-                            <i class="fas fa-rocket"></i>
-                        </div>
-                        <div class="step-content">
-                            <h3>Project Kick-off</h3>
-                            <p>Pertemuan inisiasi proyek, pengenalan tim, dan penetapan jadwal detail (Day 1 of 8
-                                Weeks).</p>
-                        </div>
-                    </div>
+                    <h3 class="card-title">Milestone-Based Delivery</h3>
+                    <p class="card-desc">
+                        Struktur project management yang transparan dengan milestone deliverables yang jelas pada setiap
+                        fase pembayaran, memberikan keamanan dan kontrol bagi klien.
+                    </p>
                 </div>
             </div>
-        </div>
-        <!-- Footer Info -->
-        <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
-            <p>Moving Forward • Roadmap to Execution • Januari 2026</p>
+            <!-- Footer Info -->
+            <div class="absolute bottom-6 left-12 text-gray-400 text-sm font-semibold">
+                <p>Value Proposition • Competitive Advantage • Januari 2026</p>
+            </div>
         </div>
     </div>
 </body>
